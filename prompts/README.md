@@ -16,3 +16,14 @@ Rules for this folder:
 | Date | Tool | File |
 | --- | --- | --- |
 | 2026-12-13 | DeepSeek V4.1 Flash (OpenCode) | `2026-12-13-opencode-deepseek.md` |
+
+## About the export
+
+`2026-12-13-opencode-deepseek.md` was generated from OpenCode's own session store
+(the same data the desktop app shows): every user prompt and assistant reply it
+retains, in order, plus the three compaction summaries OpenCode generated when the
+session grew too long. OpenCode deletes the messages it compacts, so the transcript
+of the compacted segments exists only as those tool-generated summaries - they are
+included verbatim and marked as such. Nothing was trimmed, reordered or rewritten by
+hand; the only changes are redactions of local file paths, credentials and connection
+strings.
