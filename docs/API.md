@@ -349,12 +349,41 @@ Rules:
 - Seats are returned exactly once, in the same transaction that flips the
   status, so retries cannot inflate inventory.
 
-## Bookings
+## Admin
 
 | Method | Route | Access | Status |
 | --- | --- | --- | --- |
-| GET | `/api/bookings/me` | Bearer | planned |
-| POST | `/api/bookings/:id/cancel` | Owner | planned |
+| GET | `/api/admin/summary` | Admin | implemented |
+
+### `GET /api/admin/summary`
+
+Admin-only aggregate numbers for the dashboard. `200 OK`:
+
+```http
+GET /api/admin/summary
+Authorization: Bearer <admin token>
+```
+
+```json
+{
+  "summary": {
+    "events": 12,
+    "upcoming": 8,
+    "seatsAvailable": 340,
+    "bookings": 57
+  }
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `events` | Every stored event, past or future |
+| `upcoming` | Events whose `eventDate` is still ahead |
+| `seatsAvailable` | Sum of `seatsAvailable` across every event |
+| `bookings` | `CONFIRMED` bookings only; cancellations are excluded |
+
+The counts are computed by the database (`count` / `aggregate`), not by loading
+rows. A normal user gets `403`, an anonymous caller `401`.
 
 This document is updated in the same pull request that ships each endpoint, so
 "planned" never lingers behind `main`.

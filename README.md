@@ -36,9 +36,10 @@ publish and maintain events and top up seat inventory.
 - Cancel a booking before the event starts and get the seats released.
 
 **Admins**
-- Create, update and delete events.
-- Add seats to an existing event.
-- Everything a visitor can do, plus the management tools.
+- Create, update and delete events, with duplicate codes and past dates rejected inline.
+- Add seats to an existing event without touching the price.
+- See a dashboard summary of events, upcoming events, seats on sale and confirmed bookings.
+- Everything a visitor can do, plus the management tools and an admin-only /admin console.
 
 **Business rules enforced by the API**
 - Event codes are unique; a duplicate is rejected with a clear error.
@@ -101,14 +102,14 @@ Full write-up: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 │   ├── src/
 │   │   ├── config/     env parsing
 │   │   ├── common/     shared errors, middleware, helpers
-│   │   └── modules/    auth | events | bookings (router/controller/service/repository)
+│   │   └── modules/    auth | events | bookings | admin (router/controller/service/repository)
 │   └── tests/          unit + integration tests
 ├── frontend/           React + Vite SPA
 │   └── src/
 │       ├── components/ layout, route guards, UI primitives
 │       ├── contexts/   auth session provider
 │       ├── lib/        API client, formatters, token storage
-│       ├── pages/      login, register, events, 404
+│       ├── pages/      login, register, events, bookings, admin, 404
 │       └── types/      shared API types
 ├── docs/               architecture, API reference, roadmap
 └── prompts/            complete AI chat history (assessment requirement)
@@ -167,6 +168,7 @@ Full request/response examples: [docs/API.md](docs/API.md).
 | `POST` | `/api/events/:id/add-seats` | Admin | Increase seat inventory |
 | `GET` | `/api/bookings/me` | Authenticated | My bookings |
 | `POST` | `/api/bookings/:id/cancel` | Owner | Cancel a booking |
+| `GET` | `/api/admin/summary` | Admin | Dashboard counts |
 
 ---
 
@@ -227,5 +229,5 @@ clever but not clear.
 | 4 | Frontend foundation: routing, auth, design system | done |
 | 5 | Event browsing and booking flow | done |
 | 6 | My Bookings and cancellation UX | done |
-| 7 | Admin event management UI | planned |
+| 7 | Admin event management UI | done |
 | 8 | Hardening, documentation, deployment | planned |

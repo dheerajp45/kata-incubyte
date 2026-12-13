@@ -68,7 +68,7 @@ survives an offline load.
 (label + input + hint/error wired with ids), `Alert`, `BrandMark`,
 `AuthLayout`, `PageLoader`, `SkeletonCard`, `EventCard`, `SearchFilters`,
 `Pagination`, `BookingModal`, `BookingCard`, `ConfirmDialog`, `Toast`,
-`AppLayout`.
+`AdminEventForm`, `AddSeatsDialog`, `AdminRoute`, `AppLayout`.
 
 Every interactive element has a visible focus ring (`ring-brand-500` with paper
 offset), and every form error is announced with `role="alert"` and
@@ -112,6 +112,27 @@ one sentence of consequence, danger confirm and a secondary "Keep it". It does
 not close on backdrop click, and both actions disable while the request runs.
 The focus-trap/Escape/scroll-lock behaviour is shared with the booking modal via
 `useFocusTrap`.
+
+## Admin console
+
+The same paper language, but organised for work rather than browsing. Four
+summary tiles sit above the catalogue: a `text-[11px]` uppercase label and a
+display-face number, nothing else - no sparklines, no invented trends. Each
+event row carries its code as a violet eyebrow, the name, venue and date, then
+seats and price in labelled columns, with Edit / Add seats / Delete clustered on
+the right. Delete is the only ghost button, so it reads as the least likely
+action.
+
+The event form is a wide (`max-w-2xl`) two-column sheet: code and name on the
+first row, venue across both, then category, date, price and seats. The code
+field explains that it is upper-cased automatically. A 409 duplicate lands on the
+code field itself; anything else becomes a form-level `Alert`. Adding seats is a
+small confirm-sized dialog that restates current inventory before asking for an
+amount.
+
+A non-admin who types `/admin` gets an in-layout 403: a large display "403",
+"Admins only", one sentence about what their account *can* do, and a primary
+link back to events. No redirect, no dead end.
 
 ## Layout
 
