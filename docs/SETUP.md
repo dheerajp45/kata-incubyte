@@ -76,6 +76,15 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 **test** database. Never point tests at development data: the suite truncates
 tables.
 
+The frontend reads one optional variable:
+
+```bash
+cp frontend/.env.example frontend/.env
+```
+
+`VITE_API_URL` defaults to `http://localhost:4000/api`, so the file is only
+needed when the API runs elsewhere.
+
 ## 4. Create the schema
 
 ```bash
@@ -101,27 +110,30 @@ npx prisma migrate deploy
 ## 5. Run
 
 ```bash
-npm run dev
+npm run dev       # API with hot reload
+npm run dev:web   # Vite dev server for the SPA
 ```
 
 - API: <http://localhost:4000/api/health>
-- Web: <http://localhost:5173> (from Phase 4)
+- Web: <http://localhost:5173>
 
 ## 6. Tests
 
 ```bash
 npm test                 # everything
-npm run test:unit        # no database required
+npm run test:unit        # backend, no database required
 npm run test:integration # real Postgres, truncates the test database
-npm run test:coverage
+npm run test:coverage    # backend coverage
+npm run test:web         # frontend, jsdom
 ```
 
 ## Scripts
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | API with hot reload (add `--workspace @kata/frontend` in Phase 4) |
-| `npm run build` | Compile TypeScript to `backend/dist` |
+| `npm run dev` | API with hot reload |
+| `npm run dev:web` | Vite dev server for the SPA |
+| `npm run build` | Build both workspaces (`backend/dist`, `frontend/dist`) |
 | `npm test` | Full test suite |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | `tsc --noEmit` |
