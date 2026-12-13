@@ -118,14 +118,119 @@ effect immediately rather than when the token expires.
 
 | Method | Route | Access | Status |
 | --- | --- | --- | --- |
-| POST | `/api/events` | Admin | planned |
-| GET | `/api/events` | Public | planned |
-| GET | `/api/events/search` | Public | planned |
-| GET | `/api/events/:id` | Public | planned |
-| PUT | `/api/events/:id` | Admin | planned |
-| DELETE | `/api/events/:id` | Admin | planned |
+| POST | `/api/events` | Admin | implemented |
+| GET | `/api/events` | Bearer | implemented |
+| GET | `/api/events/search` | Bearer | implemented |
+| GET | `/api/events/:id` | Bearer | implemented |
+| PUT | `/api/events/:id` | Admin | implemented |
+| DELETE | `/api/events/:id` | Admin | implemented |
 | POST | `/api/events/:id/book` | Bearer | planned |
 | POST | `/api/events/:id/add-seats` | Admin | planned |
+
+Every events route requires a bearer token; `POST`, `PUT` and `DELETE` also
+require the `ADMIN` role. Unauthenticated requests get `401`, authenticated
+non-admins get `403`.
+
+An event is returned as:
+
+```json
+{
+  "event": {
+    "id": "0b1f…",
+    "eventCode": "GALA-2026",
+    "name": "Winter Gala",
+    "venue": "Grand Hall",
+    "category": "CONCERT",
+    "eventDate": "2027-01-20T18:30:00.000Z",
+    "ticketPrice": 99.5,
+    "seatsAvailable": 100,
+    "createdAt": "2026-12-13T09:12:00.000Z",
+    "updatedAt": "2026-12-13T09:12:00.000Z"
+  }
+}
+```
+
+`category` is one of `CONCERT`, `CONFERENCE`, `SPORTS`, `THEATRE`, `OTHER`.
+
+### `POST /api/events`
+
+Admin. `201 Created` with `{ event }`.
+
+```http
+POST /api/events
+Authorization: Bearer <admin token>
+Content-Type: application/json
+
+{
+  "eventCode": "GALA-2026",
+  "name": "Winter Gala",
+  "venue": "Grand Hall",
+  "category": "CONCERT",
+  "eventDate": "2027-01-20T18:30:00.000Z",
+  "ticketPrice": 99.5,
+  "seatsAvailable": 100
+}
+```
+
+Rules:
+
+- `eventCode` is trimmed and upper-cased, 3–30 characters of letters, digits and
+  hyphens, and unique (case-insensitively). A duplicate returns `409` naming the
+  code; the database unique index is the final guarantee under concurrency.
+- `name` 1–120 and `venue` 1–160 characters; both are trimmed.
+- `eventDate` must be in the future → `400` otherwise.
+- `ticketPrice` ≥ 0; `seatsAvailable` is an integer ≥ 1 → `400` otherwise.
+
+### `GET /api/events`
+
+Upcoming events only, sorted by `eventDate` ascending.
+
+| Query | Default | Notes |
+| --- | --- | --- |
+| `page` | `1` | integer ≥ 1 |
+| `limit` | `12` | integer 1–50 |
+
+```json
+{
+  "events": [{ "id": "0b1f…", "eventCode": "GALA-2026", "name": "Winter Gala" }],
+  "meta": { "page": 1, "limit": 12, "total": 1, "totalPages": 1 }
+}
+```
+
+Events that have already started are excluded from this list and from search,
+but remain retrievable by id so booking history keeps working.
+
+### `GET /api/events/search`
+
+Same response shape as the listing, with AND-composed filters:
+
+| Query | Matches |
+| --- | --- |
+| `q` | `name` or `venue`, case-insensitive substring |
+| `category` | one of the categories above |
+| `from` / `to` | inclusive `eventDate` range, ISO-8601 |
+| `minPrice` / `maxPrice` | inclusive `ticketPrice` range |
+| `page` / `limit` | as above |
+
+Ranges are validated: `from` after `to` or `minPrice` greater than `maxPrice`
+returns `400 VALIDATION_ERROR` instead of an empty page.
+
+### `GET /api/events/:id`
+
+`200 OK` with `{ event }` for any stored event, including past ones.
+A malformed id returns `400`; an unknown id returns `404`.
+
+### `PUT /api/events/:id`
+
+Admin. Partial update: send only the fields to change. `200 OK` with the updated
+`{ event }`. The same validation applies, and an event may keep its own code —
+only a code owned by *another* event returns `409`. Unknown id → `404`.
+
+### `DELETE /api/events/:id`
+
+Admin. `204 No Content`. An event with confirmed bookings is not deleted:
+`409 CONFLICT` asks the admin to cancel them first. Cancelled bookings are
+removed alongside the event. Unknown id → `404`.
 
 ## Bookings
 

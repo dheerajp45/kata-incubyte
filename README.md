@@ -218,7 +218,7 @@ clever but not clear.
 | --- | --- | --- |
 | 0 | Foundations: workspaces, API skeleton, Prisma schema, CI | done |
 | 1 | Authentication and authorisation | done |
-| 2 | Events: CRUD, unique codes, search & filters | planned |
+| 2 | Events: CRUD, unique codes, search & filters | done |
 | 3 | Bookings: rules, price snapshot, cancellation | planned |
 | 4 | Frontend foundation: routing, auth, design system | planned |
 | 5 | Event browsing and booking flow | planned |

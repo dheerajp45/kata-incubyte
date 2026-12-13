@@ -1,3 +1,4 @@
+import { createAuthenticate } from './authenticate';
 import { PrismaAuthRepository } from './auth.repository';
 import { AuthService } from './auth.service';
 import { TokenService } from './tokens';
@@ -10,3 +11,6 @@ import { TokenService } from './tokens';
  */
 export const authTokens = new TokenService();
 export const authService = new AuthService(new PrismaAuthRepository(), authTokens);
+
+/** Shared authentication middleware for every protected module. */
+export const authenticate = createAuthenticate(authTokens, authService);
