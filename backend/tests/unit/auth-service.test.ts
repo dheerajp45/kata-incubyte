@@ -4,6 +4,16 @@ import type { AuthRepository, TokenIssuer, UserRecord } from '../../src/modules/
 import { ConflictError, UnauthorizedError } from '../../src/common/errors/app-error';
 import { verifyPassword } from '../../src/modules/auth/password';
 
+/** Awaits a promise expected to reject and returns the thrown error, typed. */
+async function captureError(promise: Promise<unknown>): Promise<Error> {
+  try {
+    await promise;
+  } catch (error) {
+    return error as Error;
+  }
+  throw new Error('Expected the operation to fail, but it resolved');
+}
+
 /** In-memory repository so service rules are tested without a database. */
 class FakeAuthRepository implements AuthRepository {
   private readonly users: UserRecord[] = [];
@@ -95,12 +105,12 @@ describe('AuthService', () => {
     });
 
     it('gives the same error for an unknown email so accounts cannot be enumerated', async () => {
-      const unknown = await service
-        .login({ email: 'nobody@example.com', password: 'correct-horse' })
-        .catch((error: Error) => error);
-      const wrongPassword = await service
-        .login({ email: 'ada@example.com', password: 'wrong-password' })
-        .catch((error: Error) => error);
+      const unknown = await captureError(
+        service.login({ email: 'nobody@example.com', password: 'correct-horse' }),
+      );
+      const wrongPassword = await captureError(
+        service.login({ email: 'ada@example.com', password: 'wrong-password' }),
+      );
 
       expect(unknown).toBeInstanceOf(UnauthorizedError);
       expect(wrongPassword).toBeInstanceOf(UnauthorizedError);

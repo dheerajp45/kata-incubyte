@@ -4,6 +4,8 @@ import helmet from 'helmet';
 import { corsOrigins } from './config/env';
 import { errorHandler } from './common/middleware/error-handler';
 import { notFoundHandler } from './common/middleware/not-found';
+import { authService, authTokens } from './modules/auth/auth.container';
+import { createAuthRouter } from './modules/auth/auth.router';
 import { healthRouter } from './modules/health/health.router';
 
 /**
@@ -22,6 +24,7 @@ export function createApp(): Express {
 
   // Feature routers are mounted here, one per module.
   app.use('/api/health', healthRouter);
+  app.use('/api/auth', createAuthRouter(authService, authTokens));
 
   // Order matters: unmatched routes become 404s, then every error is formatted.
   app.use(notFoundHandler);

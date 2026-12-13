@@ -13,7 +13,13 @@ function appWithRole(role: Role | null) {
 
   app.use((req, _res, next) => {
     if (role) {
-      req.user = { id: 'user-1', name: 'Test User', email: 'user@example.com', role };
+      req.user = {
+        id: 'user-1',
+        name: 'Test User',
+        email: 'user@example.com',
+        role,
+        createdAt: new Date(),
+      };
     }
     next();
   });
