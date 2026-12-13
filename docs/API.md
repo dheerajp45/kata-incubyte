@@ -50,9 +50,69 @@ Public. `200` when the API and database are reachable, `503` otherwise.
 
 | Method | Route | Access | Status |
 | --- | --- | --- | --- |
-| POST | `/api/auth/register` | Public | planned |
-| POST | `/api/auth/login` | Public | planned |
-| GET | `/api/auth/me` | Bearer | planned |
+| POST | `/api/auth/register` | Public | implemented |
+| POST | `/api/auth/login` | Public | implemented |
+| GET | `/api/auth/me` | Bearer | implemented |
+
+### `POST /api/auth/register`
+
+Creates an account and returns a session. `201 Created`.
+
+```http
+POST /api/auth/register
+Content-Type: application/json
+
+{ "name": "Ada Lovelace", "email": "ada@example.com", "password": "correct-horse" }
+```
+
+```json
+{
+  "user": {
+    "id": "8f3c…",
+    "name": "Ada Lovelace",
+    "email": "ada@example.com",
+    "role": "USER",
+    "createdAt": "2026-12-13T09:12:00.000Z"
+  },
+  "token": "eyJhbGciOiJIUzI1NiIs…"
+}
+```
+
+Rules:
+
+- `name` 2–80 characters; `email` valid and unique (case-insensitive); `password` 8–72 characters.
+- A duplicate email returns `409 CONFLICT`.
+- Invalid fields return `400 VALIDATION_ERROR` with one detail per field.
+- The password hash is never returned.
+
+### `POST /api/auth/login`
+
+```http
+POST /api/auth/login
+Content-Type: application/json
+
+{ "email": "ada@example.com", "password": "correct-horse" }
+```
+
+`200 OK` with the same body shape as register. A wrong password and an unknown
+email both return `401` with `Invalid email or password` — the API never reveals
+whether an account exists.
+
+### `GET /api/auth/me`
+
+```http
+GET /api/auth/me
+Authorization: Bearer <token>
+```
+
+`200 OK`:
+
+```json
+{ "user": { "id": "8f3c…", "name": "Ada Lovelace", "email": "ada@example.com", "role": "USER", "createdAt": "2026-12-13T09:12:00.000Z" } }
+```
+
+The user is re-read from the database on every request, so a role change takes
+effect immediately rather than when the token expires.
 
 ## Events
 
