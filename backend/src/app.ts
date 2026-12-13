@@ -4,6 +4,8 @@ import helmet from 'helmet';
 import { corsOrigins } from './config/env';
 import { errorHandler } from './common/middleware/error-handler';
 import { notFoundHandler } from './common/middleware/not-found';
+import { adminService } from './modules/admin/admin.container';
+import { createAdminRouter } from './modules/admin/admin.router';
 import { authenticate, authService, authTokens } from './modules/auth/auth.container';
 import { createAuthRouter } from './modules/auth/auth.router';
 import { bookingsService } from './modules/bookings/bookings.container';
@@ -31,6 +33,7 @@ export function createApp(): Express {
   app.use('/api/auth', createAuthRouter(authService, authTokens));
   app.use('/api/events', createEventsRouter(eventsService, bookingsService, authenticate));
   app.use('/api/bookings', createBookingsRouter(bookingsService, authenticate));
+  app.use('/api/admin', createAdminRouter(adminService, authenticate));
 
   // Order matters: unmatched routes become 404s, then every error is formatted.
   app.use(notFoundHandler);

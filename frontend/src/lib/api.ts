@@ -110,6 +110,10 @@ export class ApiClient {
   put<T>(path: string, body: unknown): Promise<T> {
     return this.request<T>(path, { method: 'PUT', body: JSON.stringify(body) });
   }
+
+  delete<T = void>(path: string): Promise<T> {
+    return this.request<T>(path, { method: 'DELETE' });
+  }
 }
 
 async function toApiError(response: Response): Promise<ApiError> {

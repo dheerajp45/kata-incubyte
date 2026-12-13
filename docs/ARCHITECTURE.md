@@ -121,6 +121,14 @@ types        shared request/response contracts
   Only N left / Available and the reason booking is closed. The card renders
   that answer; the API enforces the same rules, so the UI never advertises a
   booking the server would reject.
+- **Admin is a capability, not a page flag.** The nav link is hidden for
+  non-admins, `AdminRoute` renders an in-layout 403 instead of redirecting, and
+  the API applies `authenticate` + `requireRole('ADMIN')` once for the whole
+  `/api/admin` router. Hiding a link is never the security boundary.
+- **The dashboard reads, it does not calculate.** Summary tiles come from
+  `GET /api/admin/summary`; after any create, edit, delete or seat top-up the
+  page refetches both the summary and the list, so numbers and rows cannot
+  drift apart.
 - **Design tokens only.** Colours, type, radii, shadows and motion live in
   `tailwind.config.ts`. Pages compose components; they do not invent styles.
   The system is documented in [DESIGN.md](DESIGN.md).

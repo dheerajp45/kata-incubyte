@@ -61,3 +61,10 @@ export interface BookingListResponse {
   bookings: Booking[];
   meta: PageMeta;
 }
+
+export interface AdminSummary {
+  events: number;
+  upcoming: number;
+  seatsAvailable: number;
+  bookings: number;
+}
