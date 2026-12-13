@@ -18,6 +18,7 @@ export function AppLayout() {
               Events
             </NavItem>
             <NavItem to="/bookings">Bookings</NavItem>
+            {user?.role === 'ADMIN' && <NavItem to="/admin">Admin</NavItem>}
           </nav>
 
           <div className="flex items-center gap-3">
