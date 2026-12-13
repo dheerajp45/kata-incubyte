@@ -38,6 +38,7 @@ class FakeEventRepository implements EventRepository {
   created = 0;
   updated: Array<{ id: string; data: unknown }> = [];
   deleted: string[] = [];
+  seatsAdded: Array<{ id: string; seats: number }> = [];
 
   async findUpcoming(pagination: Pagination): Promise<PaginatedEvents> {
     return paginate(this.events, pagination);
@@ -76,6 +77,17 @@ class FakeEventRepository implements EventRepository {
 
   async countActiveBookings(): Promise<number> {
     return this.activeBookings;
+  }
+
+  async addSeats(id: string, seats: number): Promise<EventRecord> {
+    this.seatsAdded.push({ id, seats });
+    const current = this.events.find((event) => event.id === id);
+    if (!current) {
+      throw new Error(`Unknown event ${id}`);
+    }
+    const next = { ...current, seatsAvailable: current.seatsAvailable + seats };
+    this.events[this.events.indexOf(current)] = next;
+    return next;
   }
 }
 
@@ -177,6 +189,20 @@ describe('EventsService', () => {
       await service.remove('event-1');
 
       expect(repository.deleted).toEqual(['event-1']);
+    });
+  });
+
+  describe('addSeats', () => {
+    it('rejects an unknown event', async () => {
+      await expect(service.addSeats('missing', 10)).rejects.toBeInstanceOf(NotFoundError);
+      expect(repository.seatsAdded).toHaveLength(0);
+    });
+
+    it('adds seats and returns the updated event', async () => {
+      const updated = await service.addSeats('event-1', 25);
+
+      expect(updated.seatsAvailable).toBe(125);
+      expect(repository.seatsAdded).toEqual([{ id: 'event-1', seats: 25 }]);
     });
   });
 

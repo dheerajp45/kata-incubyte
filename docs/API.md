@@ -124,8 +124,8 @@ effect immediately rather than when the token expires.
 | GET | `/api/events/:id` | Bearer | implemented |
 | PUT | `/api/events/:id` | Admin | implemented |
 | DELETE | `/api/events/:id` | Admin | implemented |
-| POST | `/api/events/:id/book` | Bearer | planned |
-| POST | `/api/events/:id/add-seats` | Admin | planned |
+| POST | `/api/events/:id/book` | Bearer | implemented |
+| POST | `/api/events/:id/add-seats` | Admin | implemented |
 
 Every events route requires a bearer token; `POST`, `PUT` and `DELETE` also
 require the `ADMIN` role. Unauthenticated requests get `401`, authenticated
@@ -231,6 +231,123 @@ only a code owned by *another* event returns `409`. Unknown id → `404`.
 Admin. `204 No Content`. An event with confirmed bookings is not deleted:
 `409 CONFLICT` asks the admin to cancel them first. Cancelled bookings are
 removed alongside the event. Unknown id → `404`.
+
+### `POST /api/events/:id/book`
+
+Any signed-in user books tickets for themselves. `201 Created` with
+`{ booking }`.
+
+```http
+POST /api/events/<event id>/book
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{ "tickets": 2 }
+```
+
+```json
+{
+  "booking": {
+    "id": "3c9d…",
+    "tickets": 2,
+    "totalPrice": 199,
+    "status": "CONFIRMED",
+    "bookedAt": "2026-12-13T10:20:00.000Z",
+    "cancelledAt": null,
+    "event": {
+      "id": "0b1f…",
+      "eventCode": "GALA-2026",
+      "name": "Winter Gala",
+      "venue": "Grand Hall",
+      "eventDate": "2027-01-20T18:30:00.000Z",
+      "ticketPrice": 99.5
+    }
+  }
+}
+```
+
+Rules:
+
+- `tickets` is an integer ≥ 1 → `400 VALIDATION_ERROR` otherwise.
+- An event that has already started is not bookable → `400`.
+- More tickets than `seatsAvailable` → `409 CONFLICT` naming the seats left.
+  Seats are decremented in the same transaction as the insert, with a
+  conditional `seatsAvailable >= tickets` update, so concurrent requests
+  cannot oversell.
+- `totalPrice` is a snapshot: later edits to the event price do not change it.
+- Unknown event → `404`, malformed id → `400`, no token → `401`.
+
+### `POST /api/events/:id/add-seats`
+
+Admin. Adds inventory without changing the price. `200 OK` with the updated
+`{ event }`.
+
+```http
+POST /api/events/<event id>/add-seats
+Authorization: Bearer <admin token>
+Content-Type: application/json
+
+{ "seats": 50 }
+```
+
+`seats` is an integer ≥ 1 → `400` otherwise. Normal users get `403`, unknown
+events `404`.
+
+## Bookings
+
+| Method | Route | Access | Status |
+| --- | --- | --- | --- |
+| GET | `/api/bookings/me` | Bearer | implemented |
+| POST | `/api/bookings/:id/cancel` | Owner | implemented |
+
+### `GET /api/bookings/me`
+
+Returns the caller's bookings, newest first, with pagination metadata. Accepts
+`page` (default `1`) and `limit` (default `12`, max `50`).
+
+```json
+{
+  "bookings": [
+    {
+      "id": "3c9d…",
+      "tickets": 2,
+      "totalPrice": 199,
+      "status": "CONFIRMED",
+      "bookedAt": "2026-12-13T10:20:00.000Z",
+      "cancelledAt": null,
+      "event": {
+        "id": "0b1f…",
+        "eventCode": "GALA-2026",
+        "name": "Winter Gala",
+        "venue": "Grand Hall",
+        "eventDate": "2027-01-20T18:30:00.000Z",
+        "ticketPrice": 99.5
+      }
+    }
+  ],
+  "meta": { "page": 1, "limit": 12, "total": 1, "totalPages": 1 }
+}
+```
+
+Cancelled bookings stay in the list with `status: "CANCELLED"` and a
+`cancelledAt` timestamp.
+
+### `POST /api/bookings/:id/cancel`
+
+The owner cancels a booking. `200 OK` with the updated `{ booking }`.
+
+```http
+POST /api/bookings/<booking id>/cancel
+Authorization: Bearer <token>
+```
+
+Rules:
+
+- Someone else's booking → `403`; unknown booking → `404`.
+- Only bookings for events that have not started → `400` otherwise.
+- Only `CONFIRMED` bookings → `409` on a second cancel.
+- Seats are returned exactly once, in the same transaction that flips the
+  status, so retries cannot inflate inventory.
 
 ## Bookings
 

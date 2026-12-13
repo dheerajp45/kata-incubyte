@@ -140,6 +140,21 @@ export class PrismaEventsRepository implements EventRepository {
     return this.db.booking.count({ where: { eventId, status: 'CONFIRMED' } });
   }
 
+  async addSeats(id: string, seats: number): Promise<EventRecord> {
+    try {
+      const row = await this.db.event.update({
+        where: { id },
+        data: { seatsAvailable: { increment: seats } },
+      });
+      return toEventRecord(row);
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
+        throw new NotFoundError('Event not found');
+      }
+      throw error;
+    }
+  }
+
   private async findMany(
     where: Prisma.EventWhereInput,
     pagination: Pagination,
