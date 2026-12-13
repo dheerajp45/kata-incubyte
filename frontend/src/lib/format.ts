@@ -41,6 +41,17 @@ export function seatsLabel(seats: number): string {
   return `${seats} seats left`;
 }
 
+/** "13 Dec 2026, 10:00" style for timestamps such as a booking date. */
+export function formatDateTime(iso: string): string {
+  return new Date(iso).toLocaleString(undefined, {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
+
 export const EVENT_CATEGORIES: readonly EventCategory[] = [
   'CONCERT',
   'CONFERENCE',

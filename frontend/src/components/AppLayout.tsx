@@ -13,10 +13,11 @@ export function AppLayout() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
           <BrandMark compact />
 
-          <nav aria-label="Main" className="hidden items-center gap-1 sm:flex">
+          <nav aria-label="Main" className="flex items-center gap-1">
             <NavItem to="/" end>
               Events
             </NavItem>
+            <NavItem to="/bookings">Bookings</NavItem>
           </nav>
 
           <div className="flex items-center gap-3">
@@ -65,7 +66,7 @@ function NavItem({ to, end, children }: { to: string; end?: boolean; children: s
       to={to}
       end={end}
       className={({ isActive }) =>
-        `rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+        `rounded-full px-3 py-2 text-sm font-semibold transition-colors sm:px-4 ${
           isActive ? 'bg-ink text-paper' : 'text-ink-soft hover:bg-ink/5 hover:text-ink'
         }`
       }
