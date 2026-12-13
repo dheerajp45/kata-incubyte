@@ -19,6 +19,11 @@ const envSchema = z.object({
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
   JWT_EXPIRES_IN: z.string().min(1).default('1h'),
   CORS_ORIGIN: z.string().default('http://localhost:5173'),
+  // Optional overrides; when unset, `modules/auth/auth.rate-limit.ts` picks the
+  // budget (strict in production, generous under test, where a suite performs
+  // dozens of real logins from one address).
+  AUTH_RATE_LIMIT_MAX: z.coerce.number().int().min(1).optional(),
+  AUTH_RATE_LIMIT_WINDOW_MS: z.coerce.number().int().min(1).optional(),
 });
 
 export type Environment = z.infer<typeof envSchema>;
