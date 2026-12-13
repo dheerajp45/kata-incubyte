@@ -69,4 +69,5 @@ export interface EventRepository {
   update(id: string, data: UpdateEventInput): Promise<EventRecord>;
   delete(id: string): Promise<void>;
   countActiveBookings(eventId: string): Promise<number>;
+  addSeats(id: string, seats: number): Promise<EventRecord>;
 }

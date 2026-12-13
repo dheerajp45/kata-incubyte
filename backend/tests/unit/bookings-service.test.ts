@@ -1,18 +1,13 @@
 import type { BookingStatus, EventCategory } from '@prisma/client';
 import { BookingsService } from '../../src/modules/bookings/bookings.service';
 import type {
-  BookingRecord,
   BookingWithEvent,
   BookingsRepository,
   EventSummary,
   ReserveInput,
   ReserveOutcome,
 } from '../../src/modules/bookings/booking.types';
-import type {
-  EventRecord,
-  PaginatedEvents,
-  Pagination,
-} from '../../src/modules/events/event.types';
+import type { EventRecord, Pagination } from '../../src/modules/events/event.types';
 import { BadRequestError, ConflictError, ForbiddenError, NotFoundError } from '../../src/common/errors/app-error';
 
 const NOW = new Date('2026-06-01T12:00:00.000Z');

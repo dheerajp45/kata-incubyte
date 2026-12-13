@@ -4,7 +4,7 @@ import { createApp } from '../../src/app';
 import { prisma } from '../../src/lib/prisma';
 import { disconnectDatabase, resetDatabase } from '../helpers/db';
 import { bearer, loginAsAdmin, loginAsUser, registerUser } from '../helpers/auth';
-import { createEvent, daysFromNow, eventPayload } from '../helpers/factories';
+import { createEvent, daysFromNow } from '../helpers/factories';
 
 const app = createApp();
 
@@ -176,7 +176,11 @@ describe('GET /api/bookings/me', () => {
       password: 'other-password',
     });
     const first = await createEvent({ eventCode: 'FIRST', name: 'First Event' });
-    const second = await createEvent({ eventCode: 'SECOND', name: 'Second Event' });
+    const second = await createEvent({
+      eventCode: 'SECOND',
+      name: 'Second Event',
+      venue: 'Main Stage',
+    });
     const third = await createEvent({ eventCode: 'THIRD', name: 'Third Event' });
 
     await book(user.token, first.id, 1);
@@ -202,7 +206,7 @@ describe('GET /api/bookings/me', () => {
     expect(response.body.bookings[0]).toMatchObject({
       tickets: 2,
       status: 'CONFIRMED',
-      event: { name: 'Second Event', venue: eventPayload().venue },
+      event: { name: 'Second Event', venue: 'Main Stage' },
     });
     expect(response.body.meta).toEqual({ page: 1, limit: 12, total: 2, totalPages: 1 });
   });

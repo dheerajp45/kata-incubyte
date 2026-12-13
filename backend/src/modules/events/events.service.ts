@@ -67,6 +67,12 @@ export class EventsService {
     return this.repository.update(id, data);
   }
 
+  /** Inventory adjustment. Allowed for past events too: it is not a sale. */
+  async addSeats(id: string, seats: number): Promise<EventRecord> {
+    await this.getById(id);
+    return this.repository.addSeats(id, seats);
+  }
+
   async remove(id: string): Promise<void> {
     await this.getById(id);
 

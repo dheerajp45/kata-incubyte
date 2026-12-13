@@ -6,6 +6,8 @@ import { errorHandler } from './common/middleware/error-handler';
 import { notFoundHandler } from './common/middleware/not-found';
 import { authenticate, authService, authTokens } from './modules/auth/auth.container';
 import { createAuthRouter } from './modules/auth/auth.router';
+import { bookingsService } from './modules/bookings/bookings.container';
+import { createBookingsRouter } from './modules/bookings/bookings.router';
 import { eventsService } from './modules/events/events.container';
 import { createEventsRouter } from './modules/events/events.router';
 import { healthRouter } from './modules/health/health.router';
@@ -27,7 +29,8 @@ export function createApp(): Express {
   // Feature routers are mounted here, one per module.
   app.use('/api/health', healthRouter);
   app.use('/api/auth', createAuthRouter(authService, authTokens));
-  app.use('/api/events', createEventsRouter(eventsService, authenticate));
+  app.use('/api/events', createEventsRouter(eventsService, bookingsService, authenticate));
+  app.use('/api/bookings', createBookingsRouter(bookingsService, authenticate));
 
   // Order matters: unmatched routes become 404s, then every error is formatted.
   app.use(notFoundHandler);

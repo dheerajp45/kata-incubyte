@@ -81,9 +81,12 @@ class FakeEventRepository implements EventRepository {
 
   async addSeats(id: string, seats: number): Promise<EventRecord> {
     this.seatsAdded.push({ id, seats });
-    const index = this.events.findIndex((event) => event.id === id);
-    const next = { ...this.events[index], seatsAvailable: this.events[index].seatsAvailable + seats };
-    this.events[index] = next;
+    const current = this.events.find((event) => event.id === id);
+    if (!current) {
+      throw new Error(`Unknown event ${id}`);
+    }
+    const next = { ...current, seatsAvailable: current.seatsAvailable + seats };
+    this.events[this.events.indexOf(current)] = next;
     return next;
   }
 }
