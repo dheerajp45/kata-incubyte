@@ -91,6 +91,16 @@ describe('ApiClient', () => {
     await expect(client.request('/events/1', { method: 'DELETE' })).resolves.toBeUndefined();
   });
 
+  it('exposes DELETE for destructive actions', async () => {
+    fetchMock.mockResolvedValue(new Response(null, { status: 204 }));
+    const client = new ApiClient('http://api.test');
+
+    await expect(client.delete('/events/1')).resolves.toBeUndefined();
+
+    const init = fetchMock.mock.calls[0]?.[1] as RequestInit;
+    expect(init.method).toBe('DELETE');
+  });
+
   it('reports a network failure instead of leaking the TypeError', async () => {
     fetchMock.mockRejectedValue(new TypeError('Failed to fetch'));
     const client = new ApiClient('http://api.test');
