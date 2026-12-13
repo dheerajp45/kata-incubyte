@@ -20,7 +20,15 @@ export default defineConfig({
       reporter: ['text', 'text-summary', 'html', 'json-summary'],
       reportsDirectory: './coverage',
       include: ['src/**/*.ts'],
-      exclude: ['src/server.ts', 'src/types/**'],
+      // server.ts only wires the process up; types files hold interfaces with no
+      // runtime code, so counting them as 0% would punish the design, not the tests.
+      exclude: ['src/server.ts', 'src/types/**', 'src/**/*.types.ts'],
+      thresholds: {
+        statements: 85,
+        branches: 80,
+        functions: 85,
+        lines: 85,
+      },
     },
   },
 });
