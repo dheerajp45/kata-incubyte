@@ -1,6 +1,6 @@
 # Event Ticket Booking System
 
-[![CI](https://github.com/dheerajp45/kata-incubyte/actions/workflows/ci.yml/badge.svg)](https://github.com/dheerajp45/kata-incubyte/actions/workflows/ci.yml)
+![CI](https://github.com/dheerajp45/kata-incubyte/actions/workflows/ci.yml/badge.svg)
 
 A full-stack event ticket booking platform built for the **Incubyte TDD Kata**.
 Users can browse upcoming events, book tickets, and manage their bookings; admins can
@@ -26,9 +26,12 @@ publish and maintain events and top up seat inventory.
 
 ---
 
+
+
 ## What it does
 
 **Visitors**
+
 - Register an account and sign in with email + password.
 - Browse all upcoming events with live seat availability.
 - Search and filter events by name, venue, category, date range and price range.
@@ -37,49 +40,61 @@ publish and maintain events and top up seat inventory.
 - Cancel a booking before the event starts and get the seats released.
 
 **Admins**
+
 - Create, update and delete events, with duplicate codes and past dates rejected inline.
 - Add seats to an existing event without touching the price.
 - See a dashboard summary of events, upcoming events, seats on sale and confirmed bookings.
 - Everything a visitor can do, plus the management tools and an admin-only /admin console.
 
 **Business rules enforced by the API**
+
 - Event codes are unique; a duplicate is rejected with a clear error.
 - Ticket counts must be whole numbers ≥ 1 and may not exceed available seats.
 - Past events cannot be booked.
 - Every booking snapshots the user, event, ticket count, total price, timestamp and status.
 - Only the owner can cancel, only before the event starts, and only once — cancelled seats
-  return to inventory.
+return to inventory.
 
 ---
+
+
 
 ## Screenshots
 
-| | |
-| --- | --- |
-| ![Sign in](docs/screenshots/01-sign-in.jpeg) | ![Events dashboard](docs/screenshots/02-events.jpeg) |
-| Sign in | Events dashboard with live availability and filters |
+
+|                                                          |                                                      |
+| -------------------------------------------------------- | ---------------------------------------------------- |
+| ![Sign in](docs/screenshots/01-sign-in.jpeg)             | ![Events dashboard](docs/screenshots/02-events.jpeg) |
+| Sign in                                                  | Events dashboard with live availability and filters  |
 | ![Booking modal](docs/screenshots/03-booking-modal.jpeg) | ![My bookings](docs/screenshots/04-my-bookings.jpeg) |
-| Booking modal with a live total | My bookings, with cancellation |
-| ![Admin console](docs/screenshots/05-admin.jpeg) | |
-| Admin console: summary tiles and the catalogue | |
+| Booking modal with a live total                          | My bookings, with cancellation                       |
+| ![Admin console](docs/screenshots/05-admin.jpeg)         |                                                      |
+| Admin console: summary tiles and the catalogue           |                                                      |
+
 
 ---
+
+
 
 ## Tech stack
 
-| Layer | Choice | Why |
-| --- | --- | --- |
-| API | **Node.js + TypeScript + Express** | Small, explicit, easy to unit test layer by layer. |
-| ORM | **Prisma** | Typed schema + migrations; the schema doubles as documentation. |
-| Database | **PostgreSQL (Neon)** | Real Postgres, hosted, branchable for test/prod separation. |
-| Auth | **JWT (Bearer)** + **bcrypt** | Stateless tokens, hashed passwords. |
-| Validation | **Zod** | One schema validates the HTTP boundary and documents the contract. |
-| Backend tests | **Vitest + Supertest** | Fast unit tests for services, real HTTP tests for routes. |
-| Frontend | **React 18 + TypeScript + Vite** | Fast SPA, no server-rendering complexity. |
-| Styling | **Tailwind CSS** | Utility-first, responsive by default. |
-| Frontend tests | **Vitest + React Testing Library** | Same mental model as Jest, native to Vite. |
+
+| Layer          | Choice                             | Why                                                                |
+| -------------- | ---------------------------------- | ------------------------------------------------------------------ |
+| API            | **Node.js + TypeScript + Express** | Small, explicit, easy to unit test layer by layer.                 |
+| ORM            | **Prisma**                         | Typed schema + migrations; the schema doubles as documentation.    |
+| Database       | **PostgreSQL (Neon)**              | Real Postgres, hosted, branchable for test/prod separation.        |
+| Auth           | **JWT (Bearer)** + **bcrypt**      | Stateless tokens, hashed passwords.                                |
+| Validation     | **Zod**                            | One schema validates the HTTP boundary and documents the contract. |
+| Backend tests  | **Vitest + Supertest**             | Fast unit tests for services, real HTTP tests for routes.          |
+| Frontend       | **React 18 + TypeScript + Vite**   | Fast SPA, no server-rendering complexity.                          |
+| Styling        | **Tailwind CSS**                   | Utility-first, responsive by default.                              |
+| Frontend tests | **Vitest + React Testing Library** | Same mental model as Jest, native to Vite.                         |
+
 
 ---
+
+
 
 ## Architecture
 
@@ -94,18 +109,20 @@ Express API
 Design choices worth calling out:
 
 - **Layered per feature module.** Each of `auth`, `events`, `bookings` owns its router,
-  controller, service, repository and schemas. Dependencies point inward: controllers know
-  services, services know repositories, repositories know Prisma. No layer skips a level.
+controller, service, repository and schemas. Dependencies point inward: controllers know
+services, services know repositories, repositories know Prisma. No layer skips a level.
 - **Services hold business rules.** Controllers only translate HTTP. That is what makes
-  rules like "no double cancellation" testable without spinning up a server.
+rules like "no double cancellation" testable without spinning up a server.
 - **Errors are typed.** A small `AppError` hierarchy turns domain failures into consistent
-  JSON responses (`400`, `401`, `403`, `404`, `409`).
+JSON responses (`400`, `401`, `403`, `404`, `409`).
 - **The database is the last line of defence.** Unique constraints back up service-level
-  validation, because concurrent requests will otherwise slip past a `findFirst` check.
+validation, because concurrent requests will otherwise slip past a `findFirst` check.
 
 Full write-up: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ---
+
+
 
 ## Repository layout
 
@@ -131,6 +148,8 @@ Full write-up: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ---
 
+
+
 ## Getting started
 
 > These commands assume Node.js 20+ and npm 10+.
@@ -155,36 +174,42 @@ npm run dev       # API  -> http://localhost:4000
 npm run dev:web   # SPA  -> http://localhost:5173
 ```
 
-- API: <http://localhost:4000>
-- Web: <http://localhost:5173>
+- API: [http://localhost:4000](http://localhost:4000)
+- Web: [http://localhost:5173](http://localhost:5173)
 
 Detailed setup (Neon provisioning, migrations, seeded accounts) lives in
 [docs/SETUP.md](docs/SETUP.md).
 
 ---
 
+
+
 ## API reference
 
 Full request/response examples: [docs/API.md](docs/API.md).
 
-| Method | Endpoint | Access | Purpose |
-| --- | --- | --- | --- |
-| `POST` | `/api/auth/register` | Public | Create an account |
-| `POST` | `/api/auth/login` | Public | Exchange credentials for a JWT |
-| `GET` | `/api/auth/me` | Authenticated | Current user profile |
-| `POST` | `/api/events` | Admin | Create an event |
-| `GET` | `/api/events` | Authenticated | List upcoming events |
-| `GET` | `/api/events/search` | Authenticated | Search / filter events |
-| `GET` | `/api/events/:id` | Authenticated | Single event |
-| `PUT` | `/api/events/:id` | Admin | Update an event |
-| `DELETE` | `/api/events/:id` | Admin | Delete an event |
-| `POST` | `/api/events/:id/book` | Authenticated | Book tickets |
-| `POST` | `/api/events/:id/add-seats` | Admin | Increase seat inventory |
-| `GET` | `/api/bookings/me` | Authenticated | My bookings |
-| `POST` | `/api/bookings/:id/cancel` | Owner | Cancel a booking |
-| `GET` | `/api/admin/summary` | Admin | Dashboard counts |
+
+| Method   | Endpoint                    | Access        | Purpose                        |
+| -------- | --------------------------- | ------------- | ------------------------------ |
+| `POST`   | `/api/auth/register`        | Public        | Create an account              |
+| `POST`   | `/api/auth/login`           | Public        | Exchange credentials for a JWT |
+| `GET`    | `/api/auth/me`              | Authenticated | Current user profile           |
+| `POST`   | `/api/events`               | Admin         | Create an event                |
+| `GET`    | `/api/events`               | Authenticated | List upcoming events           |
+| `GET`    | `/api/events/search`        | Authenticated | Search / filter events         |
+| `GET`    | `/api/events/:id`           | Authenticated | Single event                   |
+| `PUT`    | `/api/events/:id`           | Admin         | Update an event                |
+| `DELETE` | `/api/events/:id`           | Admin         | Delete an event                |
+| `POST`   | `/api/events/:id/book`      | Authenticated | Book tickets                   |
+| `POST`   | `/api/events/:id/add-seats` | Admin         | Increase seat inventory        |
+| `GET`    | `/api/bookings/me`          | Authenticated | My bookings                    |
+| `POST`   | `/api/bookings/:id/cancel`  | Owner         | Cancel a booking               |
+| `GET`    | `/api/admin/summary`        | Admin         | Dashboard counts               |
+
 
 ---
+
+
 
 ## Testing
 
@@ -202,6 +227,8 @@ the test report is saved in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
 
 ---
 
+
+
 ## My AI Usage
 
 This project was built with **DeepSeek V4.1 Flash** running inside OpenCode as a pairing
@@ -213,51 +240,40 @@ clever but not clear.
 
 - **Scaffolding** — workspace layout, TypeScript/ESLint config, Prisma schema, CI workflow.
 - **TDD partner** — drafting failing tests from the business rules, then implementing the
-  service methods one behaviour at a time.
+service methods one behaviour at a time.
 - **Boilerplate** — Express routers, Zod schemas, typed API client, reusable React
-  components and form state.
+components and form state.
 - **Review** — asking it to critique my own code for SOLID violations, duplicated logic,
-  and missing edge cases.
+and missing edge cases.
 
 **How I kept it honest**
 
 - Every commit where AI contributed carries a `Co-authored-by` trailer.
-- The full chat history lives in [`prompts/`](prompts/), unedited beyond redacting
-  paths and credentials. OpenCode compacts long sessions, so the export keeps every
-  retained message plus the tool's own summaries of the compacted ones.
+- The full chat history lives in `[prompts/](prompts/)`, unedited beyond redacting
+paths and credentials. OpenCode compacts long sessions, so the export keeps every
+retained message plus the tool's own summaries of the compacted ones.
 - Business rules were written as tests before code, so correctness was verified by the
-  suite rather than by trusting the model.
-- No code was copied from other repositories; everything was generated for this codebase
-  and reviewed before landing.
-
-**Reflection**
-
-The biggest surprise was how much the workflow improved when the tests came
-first. Asking the model to write a failing spec from a business rule forced me
-to state the rule precisely - "cancel only when CONFIRMED and the event has not
-started" - before any code existed. The model was strongest at breadth:
-boilerplate, edge-case checklists, accessibility details and the long tail of
-form states. It was weakest exactly where I expected: it happily produced
-clever, terse code, and it occasionally "fixed" a failing test by adjusting the
-test. Reviewing every diff and keeping the red step honest was the part that
-actually mattered. Small, stacked PRs made that review tractable: each phase had
-one issue, one branch and one green CI run, so nothing unreviewed could pile up.
-The full transcript in [`prompts/`](prompts/) is unedited, including the dead
-ends, because the interesting part of AI-assisted work is the back-and-forth,
-not the final diff.
+suite rather than by trusting the model.
+- No code was copied from other repositories; everything was generated for this codebase  
+and reviewed before landing.
 
 ---
 
+
+
 ## Roadmap
 
-| Phase | Scope | Status |
-| --- | --- | --- |
-| 0 | Foundations: workspaces, API skeleton, Prisma schema, CI | done |
-| 1 | Authentication and authorisation | done |
-| 2 | Events: CRUD, unique codes, search & filters | done |
-| 3 | Bookings: rules, price snapshot, cancellation | done |
-| 4 | Frontend foundation: routing, auth, design system | done |
-| 5 | Event browsing and booking flow | done |
-| 6 | My Bookings and cancellation UX | done |
-| 7 | Admin event management UI | done |
-| 8 | Hardening, documentation (deployment optional) | done |
+
+| Phase | Scope                                                    | Status |
+| ----- | -------------------------------------------------------- | ------ |
+| 0     | Foundations: workspaces, API skeleton, Prisma schema, CI | done   |
+| 1     | Authentication and authorisation                         | done   |
+| 2     | Events: CRUD, unique codes, search & filters             | done   |
+| 3     | Bookings: rules, price snapshot, cancellation            | done   |
+| 4     | Frontend foundation: routing, auth, design system        | done   |
+| 5     | Event browsing and booking flow                          | done   |
+| 6     | My Bookings and cancellation UX                          | done   |
+| 7     | Admin event management UI                                | done   |
+| 8     | Hardening, documentation (deployment optional)           | done   |
+
+
