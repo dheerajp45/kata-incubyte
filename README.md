@@ -6,7 +6,7 @@ A full-stack event ticket booking platform built for the **Incubyte TDD Kata**.
 Users can browse upcoming events, book tickets, and manage their bookings; admins can
 publish and maintain events and top up seat inventory.
 
-> Status: **in progress** — built in phases, each one driven by tests, tracked as a
+> Status: **complete** - built in phases, each one driven by tests, tracked as a
 > GitHub issue, and delivered through a pull request. See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ---
@@ -14,6 +14,7 @@ publish and maintain events and top up seat inventory.
 ## Table of contents
 
 - [What it does](#what-it-does)
+- [Screenshots](#screenshots)
 - [Tech stack](#tech-stack)
 - [Architecture](#architecture)
 - [Repository layout](#repository-layout)
@@ -48,6 +49,19 @@ publish and maintain events and top up seat inventory.
 - Every booking snapshots the user, event, ticket count, total price, timestamp and status.
 - Only the owner can cancel, only before the event starts, and only once — cancelled seats
   return to inventory.
+
+---
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Sign in](docs/screenshots/01-sign-in.jpeg) | ![Events dashboard](docs/screenshots/02-events.jpeg) |
+| Sign in | Events dashboard with live availability and filters |
+| ![Booking modal](docs/screenshots/03-booking-modal.jpeg) | ![My bookings](docs/screenshots/04-my-bookings.jpeg) |
+| Booking modal with a live total | My bookings, with cancellation |
+| ![Admin console](docs/screenshots/05-admin.jpeg) | |
+| Admin console: summary tiles and the catalogue | |
 
 ---
 
@@ -208,13 +222,29 @@ clever but not clear.
 **How I kept it honest**
 
 - Every commit where AI contributed carries a `Co-authored-by` trailer.
-- The full chat history lives in [`prompts/`](prompts/), unedited.
+- The full chat history lives in [`prompts/`](prompts/), unedited beyond redacting
+  paths and credentials. OpenCode compacts long sessions, so the export keeps every
+  retained message plus the tool's own summaries of the compacted ones.
 - Business rules were written as tests before code, so correctness was verified by the
   suite rather than by trusting the model.
 - No code was copied from other repositories; everything was generated for this codebase
   and reviewed before landing.
 
-**Reflection** *(to be completed at the end of the build)*
+**Reflection**
+
+The biggest surprise was how much the workflow improved when the tests came
+first. Asking the model to write a failing spec from a business rule forced me
+to state the rule precisely - "cancel only when CONFIRMED and the event has not
+started" - before any code existed. The model was strongest at breadth:
+boilerplate, edge-case checklists, accessibility details and the long tail of
+form states. It was weakest exactly where I expected: it happily produced
+clever, terse code, and it occasionally "fixed" a failing test by adjusting the
+test. Reviewing every diff and keeping the red step honest was the part that
+actually mattered. Small, stacked PRs made that review tractable: each phase had
+one issue, one branch and one green CI run, so nothing unreviewed could pile up.
+The full transcript in [`prompts/`](prompts/) is unedited, including the dead
+ends, because the interesting part of AI-assisted work is the back-and-forth,
+not the final diff.
 
 ---
 
@@ -230,4 +260,4 @@ clever but not clear.
 | 5 | Event browsing and booking flow | done |
 | 6 | My Bookings and cancellation UX | done |
 | 7 | Admin event management UI | done |
-| 8 | Hardening, documentation, deployment | planned |
+| 8 | Hardening, documentation (deployment optional) | done |

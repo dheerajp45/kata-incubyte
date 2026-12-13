@@ -93,8 +93,8 @@ jobs:
       - name: Typecheck
         run: npm run typecheck --workspace @kata/frontend
 
-      - name: Test
-        run: npm run test --workspace @kata/frontend
+      - name: Test with coverage
+        run: npm run test:coverage --workspace @kata/frontend
 
       - name: Build
         run: npm run build --workspace @kata/frontend

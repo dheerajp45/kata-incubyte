@@ -27,4 +27,15 @@ describe('parseEnv', () => {
     expect(parseEnv({ ...validEnv, PORT: '8080' }).PORT).toBe(8080);
     expect(() => parseEnv({ ...validEnv, PORT: '70000' })).toThrow(/PORT/);
   });
+
+  it('leaves the auth rate-limit budget to the code unless it is configured', () => {
+    expect(parseEnv(validEnv).AUTH_RATE_LIMIT_MAX).toBeUndefined();
+    expect(parseEnv({ ...validEnv, AUTH_RATE_LIMIT_MAX: '50' }).AUTH_RATE_LIMIT_MAX).toBe(50);
+    expect(parseEnv({ ...validEnv, AUTH_RATE_LIMIT_WINDOW_MS: '60000' }).AUTH_RATE_LIMIT_WINDOW_MS).toBe(
+      60_000,
+    );
+    expect(() => parseEnv({ ...validEnv, AUTH_RATE_LIMIT_MAX: '-1' })).toThrow(
+      /AUTH_RATE_LIMIT_MAX/,
+    );
+  });
 });
