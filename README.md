@@ -216,8 +216,8 @@ clever but not clear.
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| 0 | Foundations: workspaces, API skeleton, Prisma schema, CI | in progress |
-| 1 | Authentication and authorisation | planned |
+| 0 | Foundations: workspaces, API skeleton, Prisma schema, CI | done |
+| 1 | Authentication and authorisation | done |
 | 2 | Events: CRUD, unique codes, search & filters | planned |
 | 3 | Bookings: rules, price snapshot, cancellation | planned |
 | 4 | Frontend foundation: routing, auth, design system | planned |

@@ -86,7 +86,7 @@ Apply migrations to the test database without touching dev:
 
 ```bash
 cd backend
-npx dotenv -e .env.test -- prisma migrate deploy   # or export the vars yourself
+DATABASE_URL="<test pooled url>" DIRECT_URL="<test direct url>" npx prisma migrate deploy
 ```
 
 On Windows PowerShell:
@@ -128,7 +128,7 @@ npm run test:coverage
 | `npm run db:migrate` | Create/apply a development migration |
 | `npm run db:deploy` | Apply committed migrations (CI/production) |
 | `npm run db:studio` | Prisma Studio |
-| `npm run seed:admin` | Promote a user to admin (Phase 1) |
+| `npm run seed:admin` | Create or promote an admin (`ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME`) |
 
 ## Troubleshooting
 
