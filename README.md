@@ -1,5 +1,7 @@
 # Event Ticket Booking System
 
+[![CI](https://github.com/dheerajp45/kata-incubyte/actions/workflows/ci.yml/badge.svg)](https://github.com/dheerajp45/kata-incubyte/actions/workflows/ci.yml)
+
 A full-stack event ticket booking platform built for the **Incubyte TDD Kata**.
 Users can browse upcoming events, book tickets, and manage their bookings; admins can
 publish and maintain events and top up seat inventory.
@@ -57,7 +59,7 @@ publish and maintain events and top up seat inventory.
 | Database | **PostgreSQL (Neon)** | Real Postgres, hosted, branchable for test/prod separation. |
 | Auth | **JWT (Bearer)** + **bcrypt** | Stateless tokens, hashed passwords. |
 | Validation | **Zod** | One schema validates the HTTP boundary and documents the contract. |
-| Backend tests | **Jest + Supertest** | Fast unit tests for services, real HTTP tests for routes. |
+| Backend tests | **Vitest + Supertest** | Fast unit tests for services, real HTTP tests for routes. |
 | Frontend | **React 18 + TypeScript + Vite** | Fast SPA, no server-rendering complexity. |
 | Styling | **Tailwind CSS** | Utility-first, responsive by default. |
 | Frontend tests | **Vitest + React Testing Library** | Same mental model as Jest, native to Vite. |
