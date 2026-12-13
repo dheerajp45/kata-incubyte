@@ -1,0 +1,32 @@
+{
+  "name": "kata-incubyte",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Event Ticket Booking System - full-stack TDD kata (Express + Prisma + Postgres API, React + Tailwind SPA)",
+  "workspaces": [
+    "backend"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace @kata/backend",
+    "build": "npm run build --workspace @kata/backend",
+    "test": "npm run test --workspace @kata/backend",
+    "test:unit": "npm run test:unit --workspace @kata/backend",
+    "test:integration": "npm run test:integration --workspace @kata/backend",
+    "test:coverage": "npm run test:coverage --workspace @kata/backend",
+    "lint": "npm run lint --workspace @kata/backend",
+    "typecheck": "npm run typecheck --workspace @kata/backend",
+    "format": "npm run format --workspace @kata/backend",
+    "db:migrate": "npm run db:migrate --workspace @kata/backend",
+    "db:deploy": "npm run db:deploy --workspace @kata/backend",
+    "seed:admin": "npm run seed:admin --workspace @kata/backend"
+  },
+  "allowScripts": {
+    "@prisma/client": true,
+    "@prisma/engines": true,
+    "esbuild": true,
+    "prisma": true
+  }
+}
