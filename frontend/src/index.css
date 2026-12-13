@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-brand-700;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-paper;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .skeleton {
+    @apply animate-shimmer bg-[linear-gradient(90deg,#ece5da_25%,#f7f3ec_37%,#ece5da_63%)] bg-[length:800px_100%];
+  }
+
+  .paper-grain {
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(91, 61, 245, 0.07), transparent 45%),
+      radial-gradient(circle at 85% 10%, rgba(255, 107, 74, 0.08), transparent 40%),
+      radial-gradient(circle at 70% 85%, rgba(91, 61, 245, 0.05), transparent 45%);
+  }
+}
