@@ -222,7 +222,9 @@ clever but not clear.
 **How I kept it honest**
 
 - Every commit where AI contributed carries a `Co-authored-by` trailer.
-- The full chat history lives in [`prompts/`](prompts/), unedited.
+- The full chat history lives in [`prompts/`](prompts/), unedited beyond redacting
+  paths and credentials. OpenCode compacts long sessions, so the export keeps every
+  retained message plus the tool's own summaries of the compacted ones.
 - Business rules were written as tests before code, so correctness was verified by the
   suite rather than by trusting the model.
 - No code was copied from other repositories; everything was generated for this codebase
