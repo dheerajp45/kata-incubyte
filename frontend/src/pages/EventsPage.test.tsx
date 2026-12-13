@@ -99,7 +99,7 @@ describe('EventsPage', () => {
     expect(await screen.findByText('Winter Gala')).toBeInTheDocument();
     expect(screen.getByText('Tech Summit')).toBeInTheDocument();
     expect(screen.getByText(/Grand Hall/)).toBeInTheDocument();
-    expect(screen.getByText('Available')).toBeInTheDocument();
+    expect(screen.getAllByText('Available')).toHaveLength(2);
     expect(screen.getByText('8 seats left')).toBeInTheDocument();
     expect(latestPath()).toBe('/events?page=1&limit=12');
   });
