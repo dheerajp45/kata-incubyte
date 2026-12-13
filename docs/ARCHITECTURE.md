@@ -113,6 +113,10 @@ types        shared request/response contracts
 - **The URL is the filter state.** Text, category, dates, price bounds and page
   live in query parameters. Refresh, back, and pasted links all rebuild the same
   view, and the fetch effect depends only on the serialised query.
+- **Optimistic with a rollback.** Cancelling flips the row to Cancelled at once,
+  replaces it with the server's booking on success, and restores the exact
+  previous list (plus the API reason) if the call fails. The button itself is
+  only rendered when the client-side rule and the API rule agree.
 - **One availability model.** `lib/events.ts` decides Started / Sold out /
   Only N left / Available and the reason booking is closed. The card renders
   that answer; the API enforces the same rules, so the UI never advertises a

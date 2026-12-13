@@ -67,7 +67,8 @@ survives an offline load.
 `Button` (primary/secondary/ghost/danger, sm/md/lg, loading), `Field`
 (label + input + hint/error wired with ids), `Alert`, `BrandMark`,
 `AuthLayout`, `PageLoader`, `SkeletonCard`, `EventCard`, `SearchFilters`,
-`Pagination`, `BookingModal`, `Toast`, `AppLayout`.
+`Pagination`, `BookingModal`, `BookingCard`, `ConfirmDialog`, `Toast`,
+`AppLayout`.
 
 Every interactive element has a visible focus ring (`ring-brand-500` with paper
 offset), and every form error is announced with `role="alert"` and
@@ -97,6 +98,20 @@ and full date, a bordered ticket panel with the stepper and live total, inline
 cycles inside the dialog, Escape and the backdrop close it, and the page behind
 does not scroll. Success is a dark toast (`ink` surface, paper text) pinned
 bottom-right, announced with `role="status"`.
+
+## Booking history
+
+Rows are cards, not a table: a small paper date block on the left, event name,
+venue and time, then "2 tickets · booked 13 Dec 2026, 10:00". Price and action
+sit right-aligned on desktop and split to either end on mobile. Confirmed uses
+the success tint; cancelled rows drop to `opacity-75`, a warm-grey badge and a
+"seats returned" line. Cancel is a secondary pill, never the primary action.
+
+Destructive decisions use `ConfirmDialog`: centered card, display-face question,
+one sentence of consequence, danger confirm and a secondary "Keep it". It does
+not close on backdrop click, and both actions disable while the request runs.
+The focus-trap/Escape/scroll-lock behaviour is shared with the booking modal via
+`useFocusTrap`.
 
 ## Layout
 
