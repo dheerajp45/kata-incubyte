@@ -105,10 +105,11 @@ Full write-up: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 │   └── tests/          unit + integration tests
 ├── frontend/           React + Vite SPA
 │   └── src/
-│       ├── api/        typed API client
-│       ├── components/ UI primitives
-│       ├── features/   auth | events | bookings | admin
-│       └── hooks/      reusable React hooks
+│       ├── components/ layout, route guards, UI primitives
+│       ├── contexts/   auth session provider
+│       ├── lib/        API client, formatters, token storage
+│       ├── pages/      login, register, events, 404
+│       └── types/      shared API types
 ├── docs/               architecture, API reference, roadmap
 └── prompts/            complete AI chat history (assessment requirement)
 ```
@@ -126,15 +127,17 @@ git clone <repo-url> && cd kata-incubyte
 # 2. Install workspace dependencies (backend + frontend)
 npm install
 
-# 3. Configure the backend environment
+# 3. Configure the environments
 cp backend/.env.example backend/.env
-#    then set DATABASE_URL and JWT_SECRET
+cp frontend/.env.example frontend/.env
+#    then set DATABASE_URL and JWT_SECRET in backend/.env
 
 # 4. Apply the database schema
-npm run db:migrate --workspace backend
+npm run db:migrate
 
-# 5. Start both apps
-npm run dev
+# 5. Start both apps (two terminals)
+npm run dev       # API  -> http://localhost:4000
+npm run dev:web   # SPA  -> http://localhost:5173
 ```
 
 - API: <http://localhost:4000>
@@ -155,9 +158,9 @@ Full request/response examples: [docs/API.md](docs/API.md).
 | `POST` | `/api/auth/login` | Public | Exchange credentials for a JWT |
 | `GET` | `/api/auth/me` | Authenticated | Current user profile |
 | `POST` | `/api/events` | Admin | Create an event |
-| `GET` | `/api/events` | Public | List upcoming events |
-| `GET` | `/api/events/search` | Public | Search / filter events |
-| `GET` | `/api/events/:id` | Public | Single event |
+| `GET` | `/api/events` | Authenticated | List upcoming events |
+| `GET` | `/api/events/search` | Authenticated | Search / filter events |
+| `GET` | `/api/events/:id` | Authenticated | Single event |
 | `PUT` | `/api/events/:id` | Admin | Update an event |
 | `DELETE` | `/api/events/:id` | Admin | Delete an event |
 | `POST` | `/api/events/:id/book` | Authenticated | Book tickets |
@@ -173,7 +176,8 @@ Full request/response examples: [docs/API.md](docs/API.md).
 npm test               # all workspaces
 npm run test:unit      # backend unit tests only
 npm run test:integration
-npm run test:coverage  # coverage report
+npm run test:coverage  # backend coverage report
+npm run test:web       # frontend suite
 ```
 
 The suite follows **red → green → refactor**: every behaviour is expressed as a failing
@@ -220,7 +224,7 @@ clever but not clear.
 | 1 | Authentication and authorisation | done |
 | 2 | Events: CRUD, unique codes, search & filters | done |
 | 3 | Bookings: rules, price snapshot, cancellation | done |
-| 4 | Frontend foundation: routing, auth, design system | planned |
+| 4 | Frontend foundation: routing, auth, design system | done |
 | 5 | Event browsing and booking flow | planned |
 | 6 | My Bookings and cancellation UX | planned |
 | 7 | Admin event management UI | planned |

@@ -88,12 +88,38 @@ bookings reference them and users must still see their history.
 **Money is `DECIMAL(10,2)`.** Floating point is never acceptable for prices. Values are
 converted to `number` only in the response mapper, after PostgreSQL has done the maths.
 
+## Frontend
+
+The SPA mirrors the API's separation of concerns:
+
+```
+pages        route-level screens, data fetching + layout
+components   presentational building blocks and route guards
+contexts     session state (restore, login, logout, 401 handling)
+lib          ApiClient, token storage, formatters
+types        shared request/response contracts
+```
+
+- **One API boundary.** `ApiClient` is the only place that knows about URLs,
+  headers and HTTP statuses. Every failure becomes an `ApiError` with a stable
+  code and optional field errors, so forms can render inline messages without
+  parsing prose.
+- **Auth is explicit.** `AuthProvider` owns the token lifecycle; the client is
+  given the token, never reads storage itself. A 401 on an authenticated call
+  clears the session once, while a failed login leaves it untouched.
+- **Guards, not conditionals.** `ProtectedRoute` / `PublicOnlyRoute` keep
+  redirect logic in one place and remember the intended destination.
+- **Design tokens only.** Colours, type, radii, shadows and motion live in
+  `tailwind.config.ts`. Pages compose components; they do not invent styles.
+  The system is documented in [DESIGN.md](DESIGN.md).
+
 ## Testing strategy
 
 | Level | Tool | What it proves |
 | --- | --- | --- |
-| Unit | Vitest | Rules, mappers, token helpers, query builders — fast, no I/O |
-| Integration | Vitest + Supertest | Real HTTP, real middleware, real Postgres, real constraints |
+| Backend unit | Vitest | Rules, mappers, token helpers, query builders — fast, no I/O |
+| Backend integration | Vitest + Supertest | Real HTTP, real middleware, real Postgres, real constraints |
+| Frontend | Vitest + Testing Library | Auth lifecycle, guards, forms and data states through the DOM |
 
 Integration tests run against a dedicated database. Each test starts from a truncated
 schema, so tests cannot pass because of leftover rows from a previous test.
