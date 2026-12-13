@@ -19,19 +19,23 @@ interface Session {
   user: { id: string; email: string; role: string };
 }
 
-async function register(app: Express, person: typeof USER): Promise<Session> {
+/** Registers an arbitrary person and returns their session. */
+export async function registerUser(
+  app: Express,
+  person: { name: string; email: string; password: string },
+): Promise<Session> {
   const response = await request(app).post('/api/auth/register').send(person).expect(201);
   return response.body as Session;
 }
 
 /** Registers a plain user and returns their session. */
 export async function loginAsUser(app: Express): Promise<Session> {
-  return register(app, USER);
+  return registerUser(app, USER);
 }
 
 /** Registers a user, promotes them in the database, and returns their session. */
 export async function loginAsAdmin(app: Express): Promise<Session> {
-  const session = await register(app, ADMIN);
+  const session = await registerUser(app, ADMIN);
   await prisma.user.update({ where: { email: ADMIN.email }, data: { role: 'ADMIN' } });
   return session;
 }
