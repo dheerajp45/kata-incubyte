@@ -4,20 +4,23 @@
   "private": true,
   "description": "Event Ticket Booking System - full-stack TDD kata (Express + Prisma + Postgres API, React + Tailwind SPA)",
   "workspaces": [
-    "backend"
+    "backend",
+    "frontend"
   ],
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "dev": "npm run dev --workspace @kata/backend",
-    "build": "npm run build --workspace @kata/backend",
-    "test": "npm run test --workspace @kata/backend",
+    "dev:web": "npm run dev --workspace @kata/frontend",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
     "test:unit": "npm run test:unit --workspace @kata/backend",
     "test:integration": "npm run test:integration --workspace @kata/backend",
     "test:coverage": "npm run test:coverage --workspace @kata/backend",
-    "lint": "npm run lint --workspace @kata/backend",
-    "typecheck": "npm run typecheck --workspace @kata/backend",
+    "test:web": "npm run test --workspace @kata/frontend",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
     "format": "npm run format --workspace @kata/backend",
     "db:migrate": "npm run db:migrate --workspace @kata/backend",
     "db:deploy": "npm run db:deploy --workspace @kata/backend",
