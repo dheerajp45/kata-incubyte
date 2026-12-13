@@ -86,7 +86,7 @@ Apply migrations to the test database without touching dev:
 
 ```bash
 cd backend
-npx dotenv -e .env.test -- prisma migrate deploy   # or export the vars yourself
+DATABASE_URL="<test pooled url>" DIRECT_URL="<test direct url>" npx prisma migrate deploy
 ```
 
 On Windows PowerShell:
