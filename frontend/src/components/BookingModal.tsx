@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Alert } from '@/components/Alert';
 import { Button } from '@/components/Button';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { api, ApiError } from '@/lib/api';
 import { formatEventDate, formatPrice } from '@/lib/format';
 import type { Booking, EventRecord } from '@/types/api';
@@ -31,51 +32,7 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
   const [error, setError] = useState<string | null>(null);
 
   // Focus moves into the dialog and Tab cycles inside it; Escape closes.
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    const focusables = (): HTMLElement[] =>
-      Array.from(
-        dialog.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
-        ),
-      );
-
-    focusables()[0]?.focus();
-
-    function onKeyDown(keyEvent: KeyboardEvent) {
-      if (keyEvent.key === 'Escape') {
-        keyEvent.preventDefault();
-        onClose();
-        return;
-      }
-      if (keyEvent.key !== 'Tab') return;
-
-      const items = focusables();
-      if (items.length === 0) return;
-
-      const first = items[0]!;
-      const last = items[items.length - 1]!;
-
-      if (keyEvent.shiftKey && document.activeElement === first) {
-        keyEvent.preventDefault();
-        last.focus();
-      } else if (!keyEvent.shiftKey && document.activeElement === last) {
-        keyEvent.preventDefault();
-        first.focus();
-      }
-    }
-
-    document.addEventListener('keydown', onKeyDown);
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    return () => {
-      document.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [onClose]);
+  useFocusTrap(dialogRef, onClose);
 
   const total = round2(event.ticketPrice * tickets);
   const date = formatEventDate(event.eventDate);

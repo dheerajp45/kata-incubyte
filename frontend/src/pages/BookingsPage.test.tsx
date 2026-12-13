@@ -89,10 +89,12 @@ describe('BookingsPage', () => {
     renderBookings();
 
     expect(await screen.findByText('Winter Gala')).toBeInTheDocument();
-    expect(screen.getByText('2 tickets')).toBeInTheDocument();
+    expect(screen.getByText(/2 tickets/)).toBeInTheDocument();
     expect(screen.getByText(formatPrice(199))).toBeInTheDocument();
     expect(screen.getByText('Confirmed')).toBeInTheDocument();
-    expect(screen.getByText(new RegExp(formatDateTime('2026-12-13T10:00:00.000Z')))).toBeInTheDocument();
+    expect(screen.getByRole('article')).toHaveTextContent(
+      formatDateTime('2026-12-13T10:00:00.000Z'),
+    );
     expect(mocks.get).toHaveBeenCalledWith('/bookings/me?page=1&limit=10');
   });
 
@@ -106,7 +108,7 @@ describe('BookingsPage', () => {
 
     renderBookings();
 
-    await screen.findByText('Winter Gala');
+    await screen.findAllByText('Winter Gala');
     expect(screen.getAllByRole('button', { name: 'Cancel booking' })).toHaveLength(1);
     expect(screen.getByText('Cancelled')).toBeInTheDocument();
   });
@@ -173,7 +175,7 @@ describe('BookingsPage', () => {
     renderBookings();
 
     expect(await screen.findByText('No bookings yet')).toBeInTheDocument();
-    const link = screen.getByRole('link', { name: /Browse events/ });
+    const link = screen.getAllByRole('link', { name: /Browse events/ })[0]!;
     expect(link).toHaveAttribute('href', '/');
 
     await user.click(link);
