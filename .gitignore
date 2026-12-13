@@ -47,3 +47,6 @@ desktop.ini
 
 # The assessment brief stays local — it is not part of the deliverable.
 *.pdf
+
+# Neon CLI local project context (contains project/branch ids)
+.neon
