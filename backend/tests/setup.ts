@@ -5,4 +5,4 @@ import { config } from 'dotenv';
  * the test database and test secrets. `override: true` means `.env.test` wins
  * over a developer's local `.env`.
  */
-config({ path: '.env.test', override: true });
+config({ path: '.env.test', override: true, quiet: true });
