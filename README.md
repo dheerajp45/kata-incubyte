@@ -225,7 +225,7 @@ clever but not clear.
 | 2 | Events: CRUD, unique codes, search & filters | done |
 | 3 | Bookings: rules, price snapshot, cancellation | done |
 | 4 | Frontend foundation: routing, auth, design system | done |
-| 5 | Event browsing and booking flow | planned |
+| 5 | Event browsing and booking flow | done |
 | 6 | My Bookings and cancellation UX | planned |
 | 7 | Admin event management UI | planned |
 | 8 | Hardening, documentation, deployment | planned |

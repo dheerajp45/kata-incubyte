@@ -66,16 +66,44 @@ survives an offline load.
 
 `Button` (primary/secondary/ghost/danger, sm/md/lg, loading), `Field`
 (label + input + hint/error wired with ids), `Alert`, `BrandMark`,
-`AuthLayout`, `PageLoader`, `SkeletonCard`, `EventCard`, `AppLayout`.
+`AuthLayout`, `PageLoader`, `SkeletonCard`, `EventCard`, `SearchFilters`,
+`Pagination`, `BookingModal`, `Toast`, `AppLayout`.
 
 Every interactive element has a visible focus ring (`ring-brand-500` with paper
 offset), and every form error is announced with `role="alert"` and
 `aria-describedby`.
 
+## Availability language
+
+Status is never colour-only; each state has a word:
+
+| State | Badge | Tone |
+| --- | --- | --- |
+| Available | `Available` (plus "42 seats left" beside it) | `success.100` on `success.600` |
+| Only N left (≤ 5) | `Only 4 left` | `coral.100` on `coral.600` |
+| Sold out | `Sold out` | `danger.100` on `danger.600` |
+| Started | `Started` | warm grey on `ink.soft` |
+
+Booking is disabled in the last two states, and the reason sits directly under
+the button: "This event is sold out" / "Booking closed - this event has already
+started". The button points at that text with `aria-describedby`.
+
+## Booking modal
+
+Centered sheet on desktop, bottom sheet on mobile. Paper surface, `rounded-3xl`,
+`shadow-lift`, ink/45 backdrop with blur. Contents: eyebrow, event name, venue
+and full date, a bordered ticket panel with the stepper and live total, inline
+`Alert` for API errors, then the confirm action. Focus moves in on open, Tab
+cycles inside the dialog, Escape and the backdrop close it, and the page behind
+does not scroll. Success is a dark toast (`ink` surface, paper text) pinned
+bottom-right, announced with `role="status"`.
+
 ## Layout
 
 - Wide app content: `max-w-6xl`, 16px gutters on mobile, 24px from `sm`.
 - Event grid: 1 column mobile, 2 at `sm`, 3 at `lg`.
+- Filter bar: one column on mobile, 12-column grid from `lg` (search 4, category
+  3, dates 2+2, price 2+2, clear action on its own row).
 - Auth: split screen from `lg`; below that the illustration collapses and the
   form gets the full width.
 - Sticky translucent header with backdrop blur; footer stays minimal.

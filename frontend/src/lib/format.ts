@@ -41,6 +41,14 @@ export function seatsLabel(seats: number): string {
   return `${seats} seats left`;
 }
 
+export const EVENT_CATEGORIES: readonly EventCategory[] = [
+  'CONCERT',
+  'CONFERENCE',
+  'SPORTS',
+  'THEATRE',
+  'OTHER',
+];
+
 export const CATEGORY_LABEL: Record<EventCategory, string> = {
   CONCERT: 'Concert',
   CONFERENCE: 'Conference',

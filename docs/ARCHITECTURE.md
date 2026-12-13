@@ -94,9 +94,10 @@ The SPA mirrors the API's separation of concerns:
 
 ```
 pages        route-level screens, data fetching + layout
-components   presentational building blocks and route guards
+components   presentational building blocks, filters, modal, route guards
 contexts     session state (restore, login, logout, 401 handling)
-lib          ApiClient, token storage, formatters
+hooks        reusable behaviour (debounced value)
+lib          ApiClient, token storage, query builder, availability, formatters
 types        shared request/response contracts
 ```
 
@@ -109,6 +110,13 @@ types        shared request/response contracts
   clears the session once, while a failed login leaves it untouched.
 - **Guards, not conditionals.** `ProtectedRoute` / `PublicOnlyRoute` keep
   redirect logic in one place and remember the intended destination.
+- **The URL is the filter state.** Text, category, dates, price bounds and page
+  live in query parameters. Refresh, back, and pasted links all rebuild the same
+  view, and the fetch effect depends only on the serialised query.
+- **One availability model.** `lib/events.ts` decides Started / Sold out /
+  Only N left / Available and the reason booking is closed. The card renders
+  that answer; the API enforces the same rules, so the UI never advertises a
+  booking the server would reject.
 - **Design tokens only.** Colours, type, radii, shadows and motion live in
   `tailwind.config.ts`. Pages compose components; they do not invent styles.
   The system is documented in [DESIGN.md](DESIGN.md).
